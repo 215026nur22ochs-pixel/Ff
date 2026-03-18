@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <title>لعبة مخمخ - المشاهير والفاشن</title>
+    <style>
+        body { font-family: 'Arial'; background: #f4f4f9; text-align: center; margin: 0; padding: 20px; }
+        .container { max-width: 600px; margin: auto; background: white; padding: 20px; border-radius: 20px; box-shadow: 0 10px 20px rgba(0,0,0,0.1); }
+        .btn { width: 100%; padding: 15px; margin: 10px 0; border: none; border-radius: 12px; font-size: 18px; cursor: pointer; background: #FF4B4B; color: white; }
+        .screen { display: none; }
+        .active { display: block; }
+        img { width: 100%; border-radius: 15px; margin-bottom: 10px; }
+        .ans-box { display: none; background: #e8f5e9; padding: 10px; border-radius: 10px; color: #2e7d32; font-weight: bold; }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <div id="home" class="screen active">
+        <h1>🧠 لعبة مخمخ 🧠</h1>
+        <button class="btn" onclick="show('fashion')">👗 تحدي الفاشن (بدون شعار)</button>
+        <button class="btn" onclick="show('celebs')">🌟 تحدي المشاهير (ملامح)</button>
+    </div>
+
+    <div id="fashion" class="screen">
+        <h2>حزر الماركة؟</h2>
+        <img src="[attachment_0](attachment)" alt="شنطة 1">
+        <button class="btn" style="background:#333" onclick="toggle('f1')">كشف الإجابة</button>
+        <div id="f1" class="ans-box">شانيل - Chanel</div>
+        <button class="btn" style="background:#999" onclick="show('home')">عودة</button>
+    </div>
+
+    <div id="celebs" class="screen">
+        <h2>من هذا المشهور؟</h2>
+        
+        <div style="margin-bottom:30px">
+            <img src="[attachment_1](attachment)" alt="مشهور">
+            <button class="btn" style="background:#333" onclick="toggle('c1')">من هو؟</button>
+            <div id="c1" class="ans-box">شجون الهاجري</div>
+        </div>
+
+        <div style="margin-bottom:30px">
+            <img src="[attachment_3](attachment)" alt="مشهور">
+            <button class="btn" style="background:#333" onclick="toggle('c2')">من هو؟</button>
+            <div id="c2" class="ans-box">هدى حسين</div>
+        </div>
+
+        <button class="btn" style="background:#999" onclick="show('home')">عودة</button>
+    </div>
+</div>
+
+<script>
+    function show(id) {
+        document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+        document.getElementById(id).classList.add('active');
+    }
+    function toggle(id) {
+        let el = document.getElementById(id);
+        el.style.display = (el.style.display === 'block') ? 'none' : 'block';
+    }
+</script>
+
+</body>
+</html>
